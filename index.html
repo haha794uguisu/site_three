@@ -6,14 +6,21 @@
         <link rel='icon' href=''>
         <link rel='stylesheet' href='style.css'>
         <script type='text/javascript' src='script.js' defer></script>
+        <script src="https://kit.fontawesome.com/1a56439034.js" crossorigin="anonymous"></script>
     </head>
+    <header>
+        <div class="logo">
+            <img src="https://raw.githubusercontent.com/haha794uguisu/site_three/bba885a2b1cb0a4d4bab09e8ee040465013b261d/img/logo.svg" alt="">
+            <p>haha770</p>
+        </div>
+        <div class="left"></div>
+        <div class="right">
+            <button onclick="showMenu()">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
     <body>
-        <header>
-            <div class="logo">
-                <img src="https://raw.githubusercontent.com/haha794uguisu/site_three/bba885a2b1cb0a4d4bab09e8ee040465013b261d/img/logo.svg" alt="">
-                <p>haha770</p>
-            </div>
-        </header>
         <img class="america" src="https://raw.githubusercontent.com/haha794uguisu/site_three/refs/heads/main/img/America.jpg" alt="">
         <main>
             <section>
@@ -31,5 +38,13 @@
             </section>
         </main>
     </body>
+    <div id="menuBlur" class="menuBlur"></div>
+    <div id="menu" class="menu">
+        <h2>Jump</h2>
+        <p>Photograph Exhibition</p>
+        <p>2</p>
+        <p>3</p>
+        <button class="circleButton" onclick="hideMenu()"><i class="fa-solid fa-reply"></i></button>
+    </div>
 </html>
 
