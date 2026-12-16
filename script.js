@@ -2,11 +2,9 @@
 //文字が下からふわっと出てくる
 document.addEventListener("DOMContentLoaded", () => {
   const targets = document.querySelectorAll('.fade-up');
-  console.log('対象要素の数:', targets.length);
 
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
-      console.log('交差状態:', entry.isIntersecting, entry.target);
       if (entry.isIntersecting) {
         entry.target.classList.add('is-visible');
         observer.unobserve(entry.target);
@@ -52,35 +50,57 @@ function smoothScroll() {
 
 smoothScroll();
 
+
+//サイドバー関連
+const menuBlur = document.getElementById('menuBlur');
+const menuDisplay = document.getElementById('menu');
+
+function showMenu(){
+  menuBlur.style.opacity = 1;
+  menuDisplay.style.opacity = 1;
+  menuDisplay.style.left = `75%`;
+  menuBlur.style.zIndex = 130;
+  menuDisplay.style.zIndex = 131;
+}
+
+function hideMenu(){
+  menuBlur.style.opacity = 0;
+  menuDisplay.style.opacity = 0;
+  menuDisplay.style.left = `100%`;
+  setTimeout(() => {
+    menuBlur.style.zIndex = -2;
+    menuDisplay.style.zIndex = -1;
+  }, 800);
+}
+
+
+//写真スクロール
 const MovingImgs = [
-    document.getElementById('MovingImg1'),
-    document.getElementById('MovingImg2'),
-    document.getElementById('MovingImg3'),
-    document.getElementById('MovingImg4'),
+  document.getElementById('MovingImg1'),
+  document.getElementById('MovingImg2'),
+  document.getElementById('MovingImg3'),
+  document.getElementById('MovingImg4'),
 ];
 
 let MovingFixedX = [
-    0,0,0,0
+  0,0,0,0
 ];
 
 let screenWidth = document.documentElement.clientWidth;
 
 let movingX = 0;
-console.log(screenWidth);
 function moving(){
-    screenWidth = document.documentElement.clientWidth;
-    for(let i = 0; i < MovingImgs.length; i++){
-        let aaaaa = (screenWidth * ((1/3) * i + MovingFixedX[i] * (4/3)))- movingX;
-        if(aaaaa < screenWidth * (-1/3)){
-            MovingFixedX[i] ++;
-            aaaaa = (screenWidth * ((1/3) * i + MovingFixedX[i] * (4/3)))- movingX
-            console.log(MovingFixedX);
-            console.log(aaaaa)
-        }
-        MovingImgs[i].style.left = `${(screenWidth * ((1/3)* i + MovingFixedX[i] * (4/3)))- movingX}px`;
+  screenWidth = document.documentElement.clientWidth;
+  for(let i = 0; i < MovingImgs.length; i++){
+    let aaaaa = (screenWidth * ((1/3) * i + MovingFixedX[i] * (4/3)))- movingX;
+    if(aaaaa < screenWidth * (-1/3)){
+      MovingFixedX[i] ++;
+      aaaaa = (screenWidth * ((1/3) * i + MovingFixedX[i] * (4/3)))- movingX;
     }
+    MovingImgs[i].style.left = `${(screenWidth * ((1/3)* i + MovingFixedX[i] * (4/3)))- movingX}px`;
+  }
 
-    movingX += screenWidth * 0.001;
-    requestAnimationFrame(moving);
+  movingX += screenWidth * 0.001;
+  requestAnimationFrame(moving);
 }
 requestAnimationFrame(moving);
