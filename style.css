@@ -3,6 +3,7 @@
 
 
 body{
+    width: 100%;
     overflow-y: hidden;
     overflow-x: hidden;
     margin: 0;
@@ -40,12 +41,20 @@ header div{
     align-items: center;
 }
 
+.left{
+    width: 40%;
+}
+
+.right{
+    width: 40%;
+}
+
 .logo{
-    margin: 0 40%;
     width: 20%;
 }
 
 .logo img{
+    margin-left: 3%;
     padding: 5%;
     height: 60%;
 }
@@ -58,6 +67,17 @@ header div{
     font-weight: 700;
     font-style: normal;
     font-size: 3vw;
+}
+
+header button{
+    cursor: pointer;
+    border: none;
+    color: #2E2D2B;
+    background-color: #f4f3ef00;
+    font-size: 2vw;
+    height: 100%;
+    width: fit-content;
+    margin: 60%;
 }
 
 .america{
@@ -134,3 +154,55 @@ section button:hover{
   transform: translateY(0); /* 元の位置に戻る */
 }
 
+.menuBlur{
+    opacity: 0;
+    top: 0px;
+    left: 0px;
+    right: 0px;
+    width: 100%;
+    height: 100%;
+    padding: 0 24px;
+    z-index: -2;
+    position: fixed;
+    backdrop-filter: blur(5px) saturate(130%);
+    background-color: #F4F3EF25;
+    transition: background-color 0.25s ease, box-shadow 0.25s ease;
+    transition: opacity 0.8s ease-out, left 0.8s ease-in-out;
+
+}
+
+.menu{
+    opacity: 0;
+    top: 0px;
+    left: 100%;
+    right: 0px;
+    width: 25%;
+    height: 100%;
+    padding: 0 24px;
+    z-index: -1;
+    color: #F4F3EF;
+    position: fixed;
+    justify-content: space-between;
+    backdrop-filter: blur(16px) saturate(130%);
+    -webkit-backdrop-filter: blur(16px) saturate(130%);
+    background-color: #2e2d2be8;
+    transition: background-color 0.25s ease, box-shadow 0.25s ease;
+    transition: opacity 0.8s ease-out, left 0.8s ease-in-out;
+}
+
+.circleButton{
+    font-size: 1.3vw;
+    cursor: pointer;
+    width: 4vw;
+    height: 4vw;
+    border-radius: 2vw;
+    background-color: #F4F3EF00;
+    border:#F4F3EF solid 0.2vw;
+    color: #F4F3EF;
+    transition: background-color 0.5s ease-in-out, color 0.5s ease-in-out;
+}
+
+.circleButton:hover{
+    background-color: #F4F3EF;
+    color: #b83a2d;
+}
